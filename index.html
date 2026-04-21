@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="sk" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Samuel Puch – Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+
+<style>
+/* ── TOKENS ── */
+:root {
+  --gold: oklch(72% 0.12 78);
+  --gold-dim: oklch(60% 0.09 78);
+  --gold-bg: oklch(72% 0.12 78 / 0.08);
+  --radius: 12px;
+  --transition: 0.35s cubic-bezier(.4,0,.2,1);
+}
+[data-theme="dark"] {
+  --bg: #0d0d0d;
+  --bg2: #141414;
+  --bg3: #1c1c1c;
+  --border: rgba(255,255,255,0.07);
+  --text: #f0ede8;
+  --text2: #8a8680;
+  --text3: #5a5652;
+}
+[data-theme="light"] {
+  --bg: #f7f5f2;
+  --bg2: #ffffff;
+  --bg3: #eeebe6;
+  --border: rgba(0,0,0,0.08);
+  --text: #111010;
+  --text2: #6b6560;
+  --text3: #b0aca8;
+}
+
+/* ── RESET ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  transition: background var(--transition), color var(--transition);
+  overflow-x: hidden;
+}
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 5vw;
+  height: 64px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: background var(--transition), border-color var(--transition);
+}
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--gold);
+}
+.nav-links {
+  display: flex; gap: 2rem; list-style: none;
+}
+.nav-links a {
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text2);
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-actions { display: flex; align-items: center; gap: 1rem; }
+
+/* Theme toggle */
+.theme-btn {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--bg3);
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: border-color 0.2s, background var(--transition);
+  color: var(--text2);
+}
+.theme-btn:hover { border-color: var(--gold); color: var(--gold); }
+.theme-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+
+/* Hamburger */
+.ham {
+  display: none;
+  flex-direction: column; gap: 5px;
+  background: none; border: none;
+  cursor: pointer; padding: 4px;
+}
+.ham span {
+  display: block; width: 22px; height: 2px;
+  background: var(--text);
+  transition: all 0.3s;
+  border-radius: 2px;
+}
+.ham.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.ham.open span:nth-child(2) { opacity: 0; }
+.ham.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Mobile menu */
+.mobile-menu {
+  display: none;
+  position: fixed; top: 64px; left: 0; right: 0; z-index: 99;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  padding: 1.5rem 5vw;
+  flex-direction: column; gap: 0.25rem;
+  transform: translateY(-110%);
+  transition: transform var(--transition);
+}
+.mobile-menu.open { transform: translateY(0); }
+.mobile-menu a {
+  display: block; padding: 0.75rem 0;
+  font-size: 1rem; font-weight: 500;
+  border-bottom: 1px solid var(--border);
+  color: var(--text2);
+  transition: color 0.2s;
+}
+.mobile-menu a:last-child { border-bottom: none; }
+.mobile-menu a:hover { color: var(--gold); }
+
+/* ── SECTIONS ── */
+section { padding: 6rem 5vw; }
+.container { max-width: 900px; margin: 0 auto; }
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  display: flex; align-items: center;
+  padding-top: 64px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 60% at 80% 40%, oklch(72% 0.12 78 / 0.06), transparent);
+  pointer-events: none;
+}
+.hero-content { position: relative; z-index: 1; }
+.hero-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid var(--gold-dim);
+  border-radius: 100px;
+  padding: 0.3rem 0.9rem;
+  margin-bottom: 1.5rem;
+}
+.hero-name {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 8vw, 6.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.25rem;
+}
+.hero-name em {
+  display: block;
+  font-style: italic;
+  color: var(--gold);
+}
+.hero-desc {
+  font-size: 1.1rem;
+  color: var(--text2);
+  max-width: 480px;
+  margin-bottom: 2.5rem;
+  line-height: 1.7;
+  font-weight: 300;
+}
+.hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.75rem 1.75rem;
+  background: var(--gold);
+  color: #0d0d0d;
+  border-radius: 100px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  letter-spacing: 0.04em;
+  border: none; cursor: pointer;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+.btn-outline {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.75rem 1.75rem;
+  background: transparent;
+  color: var(--text);
+  border-radius: 100px;
+  font-weight: 500;
+  font-size: 0.88rem;
+  letter-spacing: 0.04em;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, transform 0.2s;
+}
+.btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-1px); }
+.hero-scroll {
+  position: absolute; bottom: 2.5rem; left: 50%;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  color: var(--text3); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase;
+  animation: bounce 2s ease-in-out infinite;
+}
+.hero-scroll svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.5; }
+@keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(6px); } }
+
+/* ── SECTION HEADER ── */
+.sec-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+.sec-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 0.5rem;
+}
+.sec-rule {
+  width: 40px; height: 2px;
+  background: var(--gold);
+  margin-bottom: 3rem;
+}
+
+/* ── ABOUT ── */
+#about { background: var(--bg); }
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+.about-info p { color: var(--text2); font-size: 1.05rem; line-height: 1.8; font-weight: 300; }
+.about-details { margin-top: 2rem; display: flex; flex-direction: column; gap: 0.6rem; }
+.detail-row {
+  display: flex; gap: 1rem; align-items: baseline;
+  font-size: 0.88rem;
+}
+.detail-label {
+  color: var(--text3); font-size: 0.75rem;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  flex-shrink: 0; width: 90px;
+}
+.detail-val { color: var(--text); }
+
+.about-interests { }
+.interest-title {
+  font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--text3); margin-bottom: 1rem;
+}
+.tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.tag {
+  display: inline-block;
+  padding: 0.35rem 0.85rem;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  font-size: 0.82rem;
+  color: var(--text2);
+  transition: border-color 0.2s, color 0.2s;
+}
+.tag:hover { border-color: var(--gold); color: var(--gold); }
+
+/* ── EXPERIENCE ── */
+#experience { background: var(--bg2); }
+.timeline { position: relative; padding-left: 2rem; }
+.timeline::before {
+  content: '';
+  position: absolute; top: 0; left: 0; bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--gold), transparent 95%);
+}
+.tl-item {
+  position: relative;
+  margin-bottom: 2.75rem;
+}
+.tl-item:last-child { margin-bottom: 0; }
+.tl-dot {
+  position: absolute; left: -2.44rem; top: 0.35rem;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--gold);
+  transition: background 0.2s;
+}
+.tl-item:hover .tl-dot { background: var(--gold); }
+.tl-period {
+  font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--gold-dim); margin-bottom: 0.25rem;
+}
+.tl-role {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem; font-weight: 500;
+  margin-bottom: 0.15rem;
+}
+.tl-company {
+  font-size: 0.85rem; color: var(--text2); margin-bottom: 0.5rem;
+}
+.tl-desc {
+  font-size: 0.9rem; color: var(--text2); font-weight: 300; line-height: 1.65;
+}
+
+/* ── EDUCATION ── */
+#education { background: var(--bg); }
+.edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.edu-card {
+  padding: 1.75rem;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: border-color 0.2s, transform 0.2s;
+}
+.edu-card:hover { border-color: var(--gold-dim); transform: translateY(-2px); }
+.edu-period { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-dim); margin-bottom: 0.5rem; }
+.edu-title { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 500; margin-bottom: 0.25rem; }
+.edu-place { font-size: 0.85rem; color: var(--text2); margin-bottom: 0.75rem; }
+.edu-note { font-size: 0.83rem; color: var(--text3); font-weight: 300; line-height: 1.55; }
+
+/* ── SKILLS ── */
+#skills { background: var(--bg2); }
+.skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+.skill-group-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.25rem;
+  margin-bottom: 1.75rem;
+  font-weight: 500;
+}
+.skill-item { margin-bottom: 1.4rem; }
+.skill-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.5rem; }
+.skill-name { font-size: 0.9rem; font-weight: 500; }
+.skill-level { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text3); }
+.skill-bar {
+  height: 3px;
+  background: var(--bg3);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.skill-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold-dim), var(--gold));
+  border-radius: 3px;
+  width: 0;
+  transition: width 1.2s cubic-bezier(.4,0,.2,1);
+}
+
+/* Language badges */
+.lang-items { display: flex; flex-direction: column; gap: 1.25rem; }
+.lang-item {
+  display: flex; align-items: center; gap: 1.25rem;
+  padding: 1rem 1.25rem;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: border-color 0.2s;
+}
+.lang-item:hover { border-color: var(--gold-dim); }
+.lang-flag { font-size: 1.6rem; flex-shrink: 0; }
+.lang-info { flex: 1; }
+.lang-name { font-size: 0.95rem; font-weight: 500; }
+.lang-code { font-size: 0.75rem; color: var(--text3); margin-top: 0.1rem; }
+.lang-badge {
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.65rem;
+  border-radius: 100px;
+  background: var(--gold-bg);
+  color: var(--gold);
+  border: 1px solid var(--gold-dim);
+}
+
+/* ── CONTACT ── */
+#contact {
+  background: var(--bg);
+  text-align: center;
+}
+.contact-lead {
+  font-size: 1.05rem; color: var(--text2);
+  max-width: 480px; margin: 0 auto 3rem;
+  font-weight: 300; line-height: 1.7;
+}
+.contact-cards {
+  display: flex; justify-content: center; flex-wrap: wrap;
+  gap: 1.25rem; margin-bottom: 3rem;
+}
+.contact-card {
+  display: flex; align-items: center; gap: 1rem;
+  padding: 1.1rem 1.75rem;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: border-color 0.2s, transform 0.2s;
+  cursor: default;
+}
+.contact-card:hover { border-color: var(--gold-dim); transform: translateY(-2px); }
+.contact-icon {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  background: var(--gold-bg);
+  border: 1px solid var(--gold-dim);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.contact-icon svg { width: 16px; height: 16px; stroke: var(--gold); fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.contact-card-label { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text3); }
+.contact-card-val { font-size: 0.9rem; font-weight: 500; margin-top: 0.1rem; }
+
+/* ── FOOTER ── */
+footer {
+  padding: 2rem 5vw;
+  border-top: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 0.78rem; color: var(--text3);
+  flex-wrap: wrap; gap: 1rem;
+}
+footer a { color: var(--gold); }
+
+/* ── ANIMATIONS ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.75s ease, transform 0.75s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ── TWEAKS PANEL ── */
+#tweaks-panel {
+  position: fixed; bottom: 1.5rem; right: 1.5rem;
+  z-index: 200;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.25rem 1.5rem;
+  width: 240px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  display: none;
+  flex-direction: column;
+  gap: 1rem;
+  font-size: 0.83rem;
+}
+#tweaks-panel.visible { display: flex; }
+.tweaks-title { font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.72rem; color: var(--text3); }
+.tweak-row { display: flex; flex-direction: column; gap: 0.4rem; }
+.tweak-label { color: var(--text2); font-size: 0.8rem; }
+.tweak-row select, .tweak-row input[type="color"] {
+  background: var(--bg3); border: 1px solid var(--border); border-radius: 8px;
+  color: var(--text); font-size: 0.82rem; padding: 0.4rem 0.6rem;
+  width: 100%; cursor: pointer;
+}
+.tweak-row input[type="color"] { padding: 2px 4px; height: 36px; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .ham { display: flex; }
+  .mobile-menu { display: flex; }
+  .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .edu-grid { grid-template-columns: 1fr; }
+  .skills-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .contact-cards { flex-direction: column; align-items: center; }
+  .contact-card { width: 100%; max-width: 340px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">SP</div>
+  <ul class="nav-links">
+    <li><a href="#about">O mne</a></li>
+    <li><a href="#experience">Skúsenosti</a></li>
+    <li><a href="#education">Vzdelanie</a></li>
+    <li><a href="#skills">Zručnosti</a></li>
+    <li><a href="#contact">Kontakt</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="theme-btn" id="themeBtn" aria-label="Toggle theme">
+      <svg id="themeIcon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z" id="moonPath"/></svg>
+    </button>
+    <button class="ham" id="hamBtn" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" class="mob-link">O mne</a>
+  <a href="#experience" class="mob-link">Skúsenosti</a>
+  <a href="#education" class="mob-link">Vzdelanie</a>
+  <a href="#skills" class="mob-link">Zručnosti</a>
+  <a href="#contact" class="mob-link">Kontakt</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="container hero-content">
+    <div class="hero-tag reveal">Dostupný — Praha, CZ</div>
+    <h1 class="hero-name reveal reveal-delay-1">
+      Samuel<em>Puch</em>
+    </h1>
+    <p class="hero-desc reveal reveal-delay-2">
+      Adaptabilný a spoľahlivý tímový hráč, pripravený prijímať nové výzvy a dosahovať kvalitných výsledkov.
+    </p>
+    <div class="hero-ctas reveal reveal-delay-3">
+      <a href="#contact" class="btn-primary">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        Kontaktujte ma
+      </a>
+      <a href="#experience" class="btn-outline">
+        Zobraziť CV
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="sec-label reveal">O mne</div>
+    <h2 class="sec-title reveal reveal-delay-1">Kto som</h2>
+    <div class="sec-rule reveal reveal-delay-2"></div>
+    <div class="about-grid">
+      <div class="about-info reveal reveal-delay-1">
+        <p>Mladý a dynamický profesionál s medzinárodnou pracovnou skúsenosťou v Austrálii aj na Slovensku. Môj základ tvorí komunikatívnosť, spoľahlivosť a schopnosť rýchlo sa adaptovať v rôznych pracovných prostrediach.</p>
+        <div class="about-details">
+          <div class="detail-row"><span class="detail-label">Email</span><span class="detail-val"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="3c4f5d51534c495f540f0e7c5b515d5550125f5351">[email&#160;protected]</a></span></div>
+          <div class="detail-row"><span class="detail-label">Telefón</span><span class="detail-val">+420 702 079 298</span></div>
+          <div class="detail-row"><span class="detail-label">Adresa</span><span class="detail-val">Verdunská 7, Praha 160 000, CZ</span></div>
+          <div class="detail-row"><span class="detail-label">Narodenie</span><span class="detail-val">22. novembra 2005</span></div>
+        </div>
+      </div>
+      <div class="about-interests reveal reveal-delay-2">
+        <div class="interest-title">Záujmy</div>
+        <div class="tags">
+          <span class="tag">⚽ Tímové športy</span>
+          <span class="tag">💪 Fitness</span>
+          <span class="tag">📈 Financie</span>
+          <span class="tag">✈️ Cestovanie</span>
+          <span class="tag">🌍 Nové kultúry</span>
+          <span class="tag">🎹 Klavír</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="sec-label reveal">Kariéra</div>
+    <h2 class="sec-title reveal reveal-delay-1">Pracovné skúsenosti</h2>
+    <div class="sec-rule reveal reveal-delay-2"></div>
+    <div class="timeline">
+
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-period">10/2025 – 02/2026</div>
+        <div class="tl-role">Sales Assistant</div>
+        <div class="tl-company">BYD · Perth, Austrália</div>
+        <div class="tl-desc">Predajný asistent v autosalóne, zodpovedný za parkovanie a uskladnenie vozidiel.</div>
+      </div>
+
+      <div class="tl-item reveal reveal-delay-1">
+        <div class="tl-dot"></div>
+        <div class="tl-period">11/2025 – 01/2026</div>
+        <div class="tl-role">Club Manager Assistant</div>
+        <div class="tl-company">Destination · Perth, Austrália</div>
+        <div class="tl-desc">Práca s ľuďmi v hektickom prostredí klubu, koordinácia pracovných pozícií.</div>
+      </div>
+
+      <div class="tl-item reveal reveal-delay-2">
+        <div class="tl-dot"></div>
+        <div class="tl-period">06/2025 – 09/2025</div>
+        <div class="tl-role">Waiter</div>
+        <div class="tl-company">Kolmans Garden · Prešov, SK</div>
+        <div class="tl-desc">Obsluha hostí v reštaurácii, zákaznícky servis a práca v tíme.</div>
+      </div>
+
+      <div class="tl-item reveal reveal-delay-3">
+        <div class="tl-dot"></div>
+        <div class="tl-period">05/2025 – 08/2025</div>
+        <div class="tl-role">Warehouse Worker</div>
+        <div class="tl-company">RA-GA Group s.r.o. · Košice, SK</div>
+        <div class="tl-desc">Práca v sklade — spracovanie a balenie čučoriedok.</div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-period">01/2024 – 04/2024</div>
+        <div class="tl-role">Sales Assistant</div>
+        <div class="tl-company">Sizer s.r.o.</div>
+        <div class="tl-desc">Predajná podpora a obsluha zákazníkov.</div>
+      </div>
+
+      <div class="tl-item reveal reveal-delay-1">
+        <div class="tl-dot"></div>
+        <div class="tl-period">02/2023 – 08/2023</div>
+        <div class="tl-role">Pizza Delivery</div>
+        <div class="tl-company">Klasik s.r.o. · Prešov, SK</div>
+        <div class="tl-desc">Rozvoz pizze automobilom.</div>
+      </div>
+
+      <div class="tl-item reveal reveal-delay-2">
+        <div class="tl-dot"></div>
+        <div class="tl-period">06/2021 – 09/2022</div>
+        <div class="tl-role">Construction Helper</div>
+        <div class="tl-company">Cinabarit s.r.o. · Prešov, SK</div>
+        <div class="tl-desc">Stavebný robotník a pomocník.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container">
+    <div class="sec-label reveal">Vzdelanie</div>
+    <h2 class="sec-title reveal reveal-delay-1">Štúdium</h2>
+    <div class="sec-rule reveal reveal-delay-2"></div>
+    <div class="edu-grid">
+      <div class="edu-card reveal reveal-delay-1">
+        <div class="edu-period">09/2017 – 05/2025</div>
+        <div class="edu-title">Gymnázium GJÁR</div>
+        <div class="edu-place">Prešov, Slovenská republika</div>
+        <div class="edu-note">Všeobecné gymnaziálne vzdelanie so zameraním na prírodné vedy a jazyky.</div>
+      </div>
+      <div class="edu-card reveal reveal-delay-2">
+        <div class="edu-period">09/2012 – 06/2022</div>
+        <div class="edu-title">Klavír & Hudobná teória</div>
+        <div class="edu-place">Hudobná škola Mikuláša Moyzesa · Prešov</div>
+        <div class="edu-note">9-ročné štúdium klavíra, 7-ročné štúdium hudobnej teóry.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="sec-label reveal">Kompetencie</div>
+    <h2 class="sec-title reveal reveal-delay-1">Zručnosti & Jazyky</h2>
+    <div class="sec-rule reveal reveal-delay-2"></div>
+    <div class="skills-grid">
+
+      <div class="reveal reveal-delay-1">
+        <div class="skill-group-title">Zručnosti</div>
+        <div class="skill-item">
+          <div class="skill-header">
+            <span class="skill-name">Komunikačné schopnosti</span>
+            <span class="skill-level">Pokročilý</span>
+          </div>
+          <div class="skill-bar"><div class="skill-fill" data-width="88"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header">
+            <span class="skill-name">Sales &amp; Predaj</span>
+            <span class="skill-level">Pokročilý</span>
+          </div>
+          <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header">
+            <span class="skill-name">Vodičský preukaz B</span>
+            <span class="skill-level">Pokročilý</span>
+          </div>
+          <div class="skill-bar"><div class="skill-fill" data-width="90"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header">
+            <span class="skill-name">Manažérske zručnosti</span>
+            <span class="skill-level">Mierne pokročilý</span>
+          </div>
+          <div class="skill-bar"><div class="skill-fill" data-width="62"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header">
+            <span class="skill-name">Klavír</span>
+            <span class="skill-level">Pokročilý</span>
+          </div>
+          <div class="skill-bar"><div class="skill-fill" data-width="80"></div></div>
+        </div>
+      </div>
+
+      <div class="reveal reveal-delay-2">
+        <div class="skill-group-title">Jazyky</div>
+        <div class="lang-items">
+          <div class="lang-item">
+            <div class="lang-flag">🇸🇰</div>
+            <div class="lang-info">
+              <div class="lang-name">Slovenčina</div>
+              <div class="lang-code">Materinský jazyk</div>
+            </div>
+            <div class="lang-badge">Native</div>
+          </div>
+          <div class="lang-item">
+            <div class="lang-flag">🇬🇧</div>
+            <div class="lang-info">
+              <div class="lang-name">Angličtina</div>
+              <div class="lang-code">Pokročilý</div>
+            </div>
+            <div class="lang-badge">C1</div>
+          </div>
+          <div class="lang-item">
+            <div class="lang-flag">🇩🇪</div>
+            <div class="lang-info">
+              <div class="lang-name">Nemčina</div>
+              <div class="lang-code">Stredne pokročilý</div>
+            </div>
+            <div class="lang-badge">B2</div>
+          </div>
+          <div class="lang-item">
+            <div class="lang-flag">🇨🇿</div>
+            <div class="lang-info">
+              <div class="lang-name">Čeština</div>
+              <div class="lang-code">Komunikatívna úroveň</div>
+            </div>
+            <div class="lang-badge">B2</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="sec-label reveal">Kontakt</div>
+    <h2 class="sec-title reveal reveal-delay-1">Napíšte mi</h2>
+    <div class="sec-rule reveal reveal-delay-2" style="margin-left:auto;margin-right:auto;"></div>
+    <p class="contact-lead reveal reveal-delay-2">Som otvorený novým pracovným príležitostiam. Neváhajte ma kontaktovať.</p>
+    <div class="contact-cards reveal reveal-delay-3">
+      <a href="/cdn-cgi/l/email-protection#a1d2c0ccced1d4c2c99293e1c6ccc0c8cd8fc2cecc" class="contact-card">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <div>
+          <div class="contact-card-label">Email</div>
+          <div class="contact-card-val"><span class="__cf_email__" data-cfemail="3d4e5c50524d485e550e0f7d5a505c5451135e5250">[email&#160;protected]</span></div>
+        </div>
+      </a>
+      <a href="tel:+420702079298" class="contact-card">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z" transform="translate(1,1) scale(0.9)"/></svg>
+        </div>
+        <div>
+          <div class="contact-card-label">Telefón</div>
+          <div class="contact-card-val">+420 702 079 298</div>
+        </div>
+      </a>
+      <div class="contact-card">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div>
+          <div class="contact-card-label">Adresa</div>
+          <div class="contact-card-val">Praha 160 000, CZ</div>
+        </div>
+      </div>
+    </div>
+    <a href="/cdn-cgi/l/email-protection#b7c4d6dad8c7c2d4df8485f7d0dad6dedb99d4d8da" class="btn-primary reveal reveal-delay-4" style="margin:0 auto;display:inline-flex;">
+      Odoslať správu
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2026 Samuel Puch</span>
+  <span>Navrhnuté s <span style="color:var(--gold)">♥</span></span>
+</footer>
+
+<!-- TWEAKS PANEL -->
+<div id="tweaks-panel">
+  <div class="tweaks-title">Tweaks</div>
+  <div class="tweak-row">
+    <label class="tweak-label">Farebná téma</label>
+    <select id="tw-theme">
+      <option value="dark">Tmavá</option>
+      <option value="light">Svetlá</option>
+    </select>
+  </div>
+  <div class="tweak-row">
+    <label class="tweak-label">Akcent farba</label>
+    <input type="color" id="tw-accent" value="#c9a96e"/>
+  </div>
+  <div class="tweak-row">
+    <label class="tweak-label">Štýl navigácie</label>
+    <select id="tw-navstyle">
+      <option value="solid">Plná</option>
+      <option value="minimal">Minimálna</option>
+    </select>
+  </div>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// ── THEME TOGGLE ──
+const html = document.documentElement;
+const themeBtn = document.getElementById('themeBtn');
+const themeIcon = document.getElementById('themeIcon');
+const moonPath = `<path d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/>`;
+const sunPath = `<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>`;
+
+let currentTheme = localStorage.getItem('sp-theme') || 'dark';
+function applyTheme(t) {
+  currentTheme = t;
+  html.setAttribute('data-theme', t);
+  themeIcon.innerHTML = t === 'dark' ? moonPath : sunPath;
+  localStorage.setItem('sp-theme', t);
+  const twTheme = document.getElementById('tw-theme');
+  if (twTheme) twTheme.value = t;
+}
+applyTheme(currentTheme);
+themeBtn.addEventListener('click', () => applyTheme(currentTheme === 'dark' ? 'light' : 'dark'));
+
+// ── HAMBURGER ──
+const hamBtn = document.getElementById('hamBtn');
+const mobileMenu = document.getElementById('mobileMenu');
+hamBtn.addEventListener('click', () => {
+  hamBtn.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+});
+document.querySelectorAll('.mob-link').forEach(l => {
+  l.addEventListener('click', () => {
+    hamBtn.classList.remove('open');
+    mobileMenu.classList.remove('open');
+  });
+});
+
+// ── SCROLL REVEAL ──
+const reveals = document.querySelectorAll('.reveal');
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); }
+  });
+}, { threshold: 0.12 });
+reveals.forEach(r => revealObs.observe(r));
+
+// ── SKILL BAR ANIMATION ──
+const skillFills = document.querySelectorAll('.skill-fill');
+const skillObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const fill = e.target;
+      const w = fill.getAttribute('data-width');
+      setTimeout(() => { fill.style.width = w + '%'; }, 200);
+      skillObs.unobserve(fill);
+    }
+  });
+}, { threshold: 0.5 });
+skillFills.forEach(f => skillObs.observe(f));
+
+// ── HERO REVEAL IMMEDIATE ──
+document.querySelectorAll('#hero .reveal').forEach((el, i) => {
+  setTimeout(() => el.classList.add('visible'), 100 + i * 120);
+});
+
+// ── TWEAKS ──
+window.addEventListener('message', (e) => {
+  if (e.data?.type === '__activate_edit_mode') {
+    document.getElementById('tweaks-panel').classList.add('visible');
+  } else if (e.data?.type === '__deactivate_edit_mode') {
+    document.getElementById('tweaks-panel').classList.remove('visible');
+  }
+});
+window.parent.postMessage({ type: '__edit_mode_available' }, '*');
+
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "theme": "dark",
+  "accentColor": "#c9ba6e",
+  "navStyle": "solid"
+}/*EDITMODE-END*/;
+
+function applyTweaks(t) {
+  applyTheme(t.theme || 'dark');
+  const root = document.documentElement;
+  if (t.accentColor) {
+    // Convert hex to oklch approximation via CSS custom property override
+    document.documentElement.style.setProperty('--gold', t.accentColor);
+    document.documentElement.style.setProperty('--gold-dim', t.accentColor + 'aa');
+    document.documentElement.style.setProperty('--gold-bg', t.accentColor + '14');
+  }
+  const nav = document.querySelector('nav');
+  if (t.navStyle === 'minimal') {
+    nav.style.borderBottom = 'none';
+    nav.style.background = 'transparent';
+  } else {
+    nav.style.borderBottom = '';
+    nav.style.background = '';
+  }
+}
+applyTweaks(TWEAK_DEFAULTS);
+
+document.getElementById('tw-theme').addEventListener('change', (e) => {
+  applyTheme(e.target.value);
+  window.parent.postMessage({ type: '__edit_mode_set_keys', edits: { theme: e.target.value } }, '*');
+});
+document.getElementById('tw-accent').addEventListener('input', (e) => {
+  document.documentElement.style.setProperty('--gold', e.target.value);
+  document.documentElement.style.setProperty('--gold-dim', e.target.value + 'aa');
+  document.documentElement.style.setProperty('--gold-bg', e.target.value + '14');
+  window.parent.postMessage({ type: '__edit_mode_set_keys', edits: { accentColor: e.target.value } }, '*');
+});
+document.getElementById('tw-navstyle').addEventListener('change', (e) => {
+  applyTweaks({ ...TWEAK_DEFAULTS, navStyle: e.target.value });
+  window.parent.postMessage({ type: '__edit_mode_set_keys', edits: { navStyle: e.target.value } }, '*');
+});
+</script>
+</body>
+</html>
